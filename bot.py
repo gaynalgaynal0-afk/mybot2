@@ -1,3 +1,23 @@
+import flask
+import threading
+import os
+
+# Create a tiny Flask app to trick Render's health check
+app = flask.Flask(__name__)
+
+@app.route('/')
+def index():
+    return "Bot is running!"
+
+def run_flask():
+    # Render provides the PORT variable automatically
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host='0.0.0.0', port=port)
+
+# Start Flask in a separate thread so it doesn't block the bot
+threading.Thread(target=run_flask).start()
+
+# ... rest of your bot code here ...
 import os
 import telebot
 from telebot import types
